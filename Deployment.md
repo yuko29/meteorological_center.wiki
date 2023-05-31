@@ -36,3 +36,62 @@ Flask app 將跑在 `localhost:5000`。
 ```
 $ docker compose down
 ```
+## Deploy on Kubernetes
+
+### Setup
+
+#### Kuberetes
+
+- 使用 Docker Desktop，須啟用 kubernetes
+```
+$ kubectl get nodes                                      
+NAME             STATUS   ROLES           AGE     VERSION
+docker-desktop   Ready    control-plane   6d19h   v1.25.9
+```
+
+#### Kubernetes Dashboard
+Install
+```
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+```
+Start local proxy server
+```
+kubectl proxy
+```
+Access the dashboard
+```
+http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
+```
+進入 dashboard 需要 Token
+
+#### Get the token
+
+Create Service Account
+
+```
+kubectl apply -f ./deployment/dashboard-adminuser.yaml
+```
+
+Get the token
+```
+kubectl -n kubernetes-dashboard create token admin-user
+```
+
+### Deployment
+
+
+Build the images
+```
+make build
+```
+
+Run the application
+
+```
+make run
+```
+
+Delete all the objects
+```
+make clean
+```
