@@ -86,6 +86,7 @@ make build
 ```
 
 Run the application
+服務將跑在 `localhost:8000` 
 
 ```
 make run
