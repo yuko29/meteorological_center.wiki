@@ -47,6 +47,8 @@ $ docker compose down
 #### Kuberetes
 
 - 使用 Docker Desktop，須啟用 kubernetes
+![image](https://github.com/yuko29/meteorological_center/assets/54396044/636e057e-c1e6-42c0-932e-3210d20c9b85)
+
 ```
 $ kubectl get nodes                                      
 NAME             STATUS   ROLES           AGE     VERSION
