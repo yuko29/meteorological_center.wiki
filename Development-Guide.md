@@ -1,6 +1,12 @@
 ## Standalone: docker compose
 
-將 `compose.yaml` 中 mongo 部份改回：
+建立 DB data folder:
+
+```
+mkdir -p db/data
+```
+
+確認 `compose.yaml` 中 mongo 部份為：
 ```
 services:
   mongo:
@@ -77,6 +83,11 @@ kubectl -n kubernetes-dashboard create token admin-user
 
 ### Deployment
 
+Add persistent data folder:
+
+```
+mkdir -p /data
+```
 
 Build the images
 ```
@@ -84,13 +95,23 @@ make build
 ```
 
 Run the application
-Flask app 將跑在 `localhost:8000`，MongoDB expose 在 `localhost:32000`。
+Flask app 將跑在 `localhost:8000`，MongoDB 設定 expose 在 `localhost:32000`。
 
 ```
 make run
 ```
 
-Delete all the objects
+Schedule crawling tasks:
+```
+make add-cronjob
+```
+
+Delete scheduled crawling tasks:
+```
+make delete-cronjob
+```
+
+Delete all pods and services
 ```
 make clean
 ```
