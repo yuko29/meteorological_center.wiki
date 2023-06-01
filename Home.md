@@ -1,4 +1,4 @@
-## Database Initialization
+## Database Initialization (deprecated)
 
 將 `compose.yaml` 中 mongo 部份改寫如下
 ```
