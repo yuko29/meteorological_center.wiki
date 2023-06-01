@@ -84,7 +84,7 @@ make build
 ```
 
 Run the application
-Flask app 將跑在 `localhost:8000`，MongoDB 在 `localhost:32000`。
+Flask app 將跑在 `localhost:8000`，MongoDB expose 在 `localhost:32000`。
 
 ```
 make run
