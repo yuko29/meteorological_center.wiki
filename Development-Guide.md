@@ -4,9 +4,6 @@
 ```
 services:
   mongo:
-    build:
-      context: db
-      target: DB
     image: "mongo:latest"
     restart: unless-stopped
     container_name: mongodb
@@ -30,6 +27,7 @@ mongodb                       mongo:latest                "docker-entrypoint.s�
 ```
 
 Flask app 將跑在 `localhost:5000`。
+MongoDB 在 `localhost:27017`。
 
 關閉服務：
 
@@ -86,7 +84,7 @@ make build
 ```
 
 Run the application
-服務將跑在 `localhost:8000` 
+Flask app 將跑在 `localhost:8000`，MongoDB 在 `localhost:32000`。
 
 ```
 make run
