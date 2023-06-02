@@ -76,7 +76,8 @@ Create Service Account
 
 ```
 kubectl apply -f ./deployment/dashboard-adminuser.yaml 
-# 應該要改成 ./kubernetes/dashboard-adminuser.yaml ?
+# 應該要改成 
+# kubectl apply -f ./kubernetes/dashboard-adminuser.yaml
 ```
 
 Get the token
@@ -90,6 +91,7 @@ Add persistent data folder:
 
 ```
 mkdir -p /data
+# mkdir -p data
 ```
 
 Build the images
