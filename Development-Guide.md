@@ -75,9 +75,7 @@ http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kube
 Create Service Account
 
 ```
-kubectl apply -f ./deployment/dashboard-adminuser.yaml 
-# 應該要改成 
-# kubectl apply -f ./kubernetes/dashboard-adminuser.yaml
+kubectl apply -f ./kubernetes/dashboard-adminuser.yaml
 ```
 
 Get the token
