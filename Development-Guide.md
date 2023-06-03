@@ -78,6 +78,18 @@ Create Service Account
 kubectl apply -f ./kubernetes/dashboard-adminuser.yaml
 ```
 
+如果出現 namespaces not found Error:
+
+```
+Error from server (NotFound): error when creating "./kubernetes/dashboard-adminuser.yaml": namespaces "kubernetes-dashboard" not found
+```
+
+則先 create namespace 再建立 Service Account
+
+```
+kubectl create namespace kubernetes-dashboard
+```
+
 Get the token
 ```
 kubectl -n kubernetes-dashboard create token admin-user
